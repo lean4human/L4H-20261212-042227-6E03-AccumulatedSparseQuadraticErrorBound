@@ -24,6 +24,30 @@
           "value": "该累积界检验在同一矩阵和向量满足对角约束时，各稀疏度的最优误差能否同时受控。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one has no terms in the sum. Zero coordinates are permitted, and all weak inequalities retain their equality cases.",
+        "correspondence": {
+          "conclusion": "The least squared error values for sparsity levels from one through the dimension minus one have sum at most one for every admissible pair.",
+          "correspondence": "Real finite coordinate types encode the source spaces, squares encode the Euclidean norms, and the support cardinality, quadratic form, and finite interval sum preserve the source operations.",
+          "definitions": "The optimization set contains residual quadratic values of all real vectors using at most the stated number of nonzero coordinates. A least element records attainment and optimality.",
+          "hypotheses": "The dimension is positive, the real matrix is symmetric positive semidefinite and a Euclidean contraction, and the real unit vector is nonnegative with its coordinate squares bounding the matrix diagonal.",
+          "reviewer": "site-review-5c7qODUWuRjardG-fDXYFLisbtEk44RBq-KvU2TR8Jw",
+          "scope": "The review covers the first-paragraph finite conjecture of Ekene E. The second paragraph poses a separately recorded question about Hilbert-space approximation.",
+          "source_statement": "The first paragraph of revision two of the MathOverflow post asks for the finite accumulated squared sparse approximation error bound."
+        },
+        "dependencies": "The frozen target imports Mathlib. The prior solution is a separate fixed Trureturing declaration whose infimum form is linked by the least-element identity.",
+        "domains": "Natural numbers index positive dimensions and sparsity levels. Matrix entries, vector coordinates, approximation coefficients, and error values are real.",
+        "evidence": {
+          "audit_sha256": "668c59f3b581cf4832040490148333ffabee0e07c8a023d9ed38941195aad81e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01f2691d1ddc281bb9ba13b7049924e5ab9f0b63ced63c970b7d42f89a7f5d5a"
+        },
+        "nonvacuity": "The zero matrix paired with the first unit vector is admissible in each positive dimension, and the zero approximation vector is an allowed candidate at every relevant sparsity level.",
+        "preparer": "site-publication-997943713748ea03dfb4aba5a549810890139c84",
+        "reviewer": "site-review-5c7qODUWuRjardG-fDXYFLisbtEk44RBq-KvU2TR8Jw",
+        "source_sha256": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682",
+        "target_digest": "4518a059ef9ecfe7eec00e6842a4cac70350257fd0447c2ef84b67f41f24fac4"
+      },
       "source": {
         "authors": [
           "Ekene E."
@@ -34,7 +58,7 @@
         "revision": "997943713748ea03dfb4aba5a549810890139c84",
         "sha256": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4518a059ef9ecfe7eec00e6842a4cac70350257fd0447c2ef84b67f41f24fac4"
     }
   }
