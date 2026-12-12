@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive-dimension guard admits dimension one. Dimension zero could never satisfy the unit-vector condition of the source.",
+      "clause": "dimension-and-matrix",
+      "conclusion": "Every matrix passing this hypothesis is subject to the later finite accumulated upper bound when the vector is also admissible.",
+      "definitions": "The finite coordinate type has exactly as many coordinates as the positive dimension, and the matrix has that type for both axes.",
+      "dependencies": "The correspondence uses Mathlib real matrices, finite coordinate types, and the positive semidefinite predicate.",
+      "hypotheses": "Real positive semidefiniteness is expressed by the matrix predicate, which includes Hermitian symmetry and hence real symmetry.",
+      "nonvacuity": "The zero matrix on a positive-dimensional coordinate space is positive semidefinite and can be paired with the first unit vector.",
+      "quantifiers": "The proposition ranges over every positive natural dimension and every real square matrix in that dimension.",
+      "scope_and_credit": "Ekene E. specifies the matrix class at the start of the first paragraph of revision two of the MathOverflow question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input satisfies equality and every nonzero input remains within the quantifier. The weak inequality allows equality.",
+      "clause": "euclidean-contraction",
+      "conclusion": "The contraction restricts admissible matrices before any sparse error is taken and applies uniformly across all sparsity levels.",
+      "definitions": "Matrix-vector multiplication supplies the transformed vector. A finite sum of coordinate squares is its Euclidean norm squared.",
+      "dependencies": "This clause uses real squares, finite coordinate summation, and matrix-vector multiplication from Mathlib.",
+      "hypotheses": "The inequality compares the squared norm of the image with the squared norm of the input. Both norms are nonnegative, so the squared comparison is equivalent to the source comparison.",
+      "nonvacuity": "The zero matrix maps every input to zero and thus meets this hypothesis at every positive dimension.",
+      "quantifiers": "The contraction hypothesis holds for every real input vector in the entire coordinate space of the matrix.",
+      "scope_and_credit": "The contraction is part of the original finite matrix question posed by Ekene E. and governs precisely the same matrix as positive semidefiniteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zeros are permitted in the vector, the diagonal inequality is weak, and a dimension-one nonnegative unit vector has sole coordinate one.",
+      "clause": "vector-and-diagonal",
+      "conclusion": "These three conditions select admissible pairs for the proposed common upper bound over all positive sparsity levels below the dimension.",
+      "definitions": "The indexed diagonal entry uses the same coordinate index for its row and column, and the sum of squares denotes the squared Euclidean norm.",
+      "dependencies": "This clause uses coordinate evaluation of a function and a square matrix, together with finite sums and the real order.",
+      "hypotheses": "Every coordinate is nonnegative, the sum of coordinate squares equals one, and each matrix diagonal entry is at most the matching vector coordinate squared.",
+      "nonvacuity": "The first coordinate unit vector and the zero matrix satisfy all three conditions in every positive dimension.",
+      "quantifiers": "Each real vector in the given dimension is covered subject to its unit-norm condition and both coordinatewise restrictions.",
+      "scope_and_credit": "The first paragraph of the question by Ekene E. states the vector and diagonal assumptions together.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is feasible. In dimension one the sum has no index at which the least-element condition has to be met.",
+      "clause": "sparse-minima",
+      "conclusion": "The least-element condition requires the selected value to belong to the error set and to be no larger than each error in that set.",
+      "definitions": "The support counts exactly the nonzero coordinates. The error is the dot product of the residual with its image under the matrix.",
+      "dependencies": "The definition uses finite cardinality, pointwise subtraction, matrix-vector multiplication, a dot product, and the least-element predicate.",
+      "hypotheses": "Candidate coordinates can be arbitrary real numbers. The cardinality condition is weak and imposes a budget on the complete support.",
+      "nonvacuity": "The error set is nonempty. A square root of the positive semidefinite matrix sends each allowed coordinate subspace to a closed finite-dimensional subspace. A nearest point is attained in each image, and there are only finitely many allowable supports.",
+      "quantifiers": "For a given admissible pair and every sparsity index in the sum, the values range over all real candidate vectors with support size at most that index.",
+      "scope_and_credit": "The first paragraph defines an attained minimum of a quadratic form over sparse real vectors and credits that definition to Ekene E.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the index set is empty, the sum is zero, and values outside the relevant interval are unrestricted.",
+      "clause": "accumulated-bound",
+      "conclusion": "The positive target asserts that the finite sum is at most one. A counterexample with attained minima and total strictly above one disproves it.",
+      "definitions": "The natural-number interval runs from one to the dimension minus one, with both endpoints included. Each summand is already a squared error.",
+      "dependencies": "The target uses finite sums of real numbers and the inclusive interval. The pinned disproof relates each least value to the real infimum of the identical error set.",
+      "hypotheses": "The same matrix and vector satisfying all the stated conditions govern the entire family of sparse optimization problems.",
+      "nonvacuity": "Admissible pairs exist at every positive dimension. The fixed upstream counterexample also witnesses admissibility in dimension sixty-four.",
+      "quantifiers": "The conjecture tests all admissible pairs, summing the uniquely determined least values for that same pair over every index in the closed finite interval.",
+      "scope_and_credit": "This is the first paragraph in revision two of the question by Ekene E. The second paragraph separately poses a Hilbert-space series question. Trureturing supplied the finite refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01f2691d1ddc281bb9ba13b7049924e5ab9f0b63ced63c970b7d42f89a7f5d5a",
+  "repository": "lean4human/L4H-20261212-042227-6E03-AccumulatedSparseQuadraticErrorBound",
+  "reviewer_operation": "site-review-5c7qODUWuRjardG-fDXYFLisbtEk44RBq-KvU2TR8Jw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen clauses account for the entire first paragraph of revision two, from the finite matrix and vector hypotheses through the definition of the attained sparse quadratic minima and the accumulated bound. The positive dimension and empty sum make the natural finite conventions explicit. The second paragraph reports a pointwise estimate and then explicitly poses a separate Hilbert-space series question with its own statement and proof coordinates.",
+  "source_digest": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a positive integer. Let $K$ be a real symmetric positive semidefinite matrix on $\\mathbb R^m$",
+      "id": "dimension-and-matrix",
+      "lean_fragment": "  ∀ (m : ℕ), 0 < m → ∀ (K : Matrix (Fin m) (Fin m) ℝ) (x : Fin m → ℝ),\n    K.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $\\|Ky\\|_2\\leq\\|y\\|_2$ for every $y\\in\\mathbb R^m$.",
+      "id": "euclidean-contraction",
+      "lean_fragment": "    (∀ y : Fin m → ℝ, (∑ i, (K *ᵥ y) i ^ 2) ≤ ∑ i, y i ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x\\in\\mathbb R^m$ satisfy $x_i\\geq 0$, $\\|x\\|_2=1$, and $K_{ii}\\leq x_i^2$ for every coordinate $i$.",
+      "id": "vector-and-diagonal",
+      "lean_fragment": "    (∀ i, 0 ≤ x i) → (∑ i, x i ^ 2) = 1 →\n    (∀ i, K i i ≤ x i ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $1\\leq d\\leq m-1$, define\n$$\\tau_d(K,x)^2=\\min_{\\substack{z\\in\\mathbb R^m\\\\|\\operatorname{supp}(z)|\\leq d}}(x-z)^\\top K(x-z).$$\nThe minimum is attained over vectors with at most $d$ nonzero coordinates and arbitrary real coefficients.",
+      "id": "sparse-minima",
+      "lean_fragment": "    let errors (d : ℕ) : Set ℝ :=\n      {r | ∃ z : Fin m → ℝ, (univ.filter fun i => z i ≠ 0).card ≤ d ∧\n        r = (x - z) ⬝ᵥ (K *ᵥ (x - z))}\n    ∃ τSq : ℕ → ℝ,\n      (∀ d ∈ Icc 1 (m - 1), IsLeast (errors d) (τSq d)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following bound hold for every pair $(K,x)$ satisfying the assumptions?\n$$\\sum_{d=1}^{m-1}\\tau_d(K,x)^2\\leq 1$$\nThe sum is empty when $m=1$.",
+      "id": "accumulated-bound",
+      "lean_fragment": "    ∃ τSq : ℕ → ℝ,\n      (∀ d ∈ Icc 1 (m - 1), IsLeast (errors d) (τSq d)) ∧\n      (∑ d ∈ Icc 1 (m - 1), τSq d) ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-997943713748ea03dfb4aba5a549810890139c84",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition quantifies over all positive finite dimensions, records an attained least squared error for each required sparsity level, and asks whether their sum is at most one.",
+      "credit": "Ekene E. posed the finite-dimensional conjecture in the second revision of the MathOverflow post. Trureturing later formalized a counterexample in dimension sixty-four and proved attainment of its sparse minima.",
+      "motivation": "The question asks whether the best sparse quadratic approximation errors at all sparsity levels have a common bound on their total for a single admissible matrix and vector.",
+      "statement": "For each $1\\leq d\\leq m-1$, define\n$$\\tau_d(K,x)^2=\\min_{\\substack{z\\in\\mathbb R^m\\\\|\\operatorname{supp}(z)|\\leq d}}(x-z)^\\top K(x-z).$$\nThe minimum is attained over vectors with at most $d$ nonzero coordinates and arbitrary real coefficients. Does the following bound hold for every pair $(K,x)$ satisfying the assumptions?\n$$\\sum_{d=1}^{m-1}\\tau_d(K,x)^2\\leq 1$$\nThe sum is empty when $m=1$.",
+      "title": "Accumulated sparse quadratic approximation errors for positive semidefinite contractions"
+    },
+    "zh": {
+      "contribution": "形式化覆盖所有正整数维度，以达到的最小平方误差记录每个相关稀疏度的最佳逼近，并要求这些误差之和至多为一。",
+      "credit": "Ekene E. 在 MathOverflow 题帖第二版提出有限维猜想。Trureturing 随后形式化了一个六十四维反例，并证明其中各项稀疏最小值均能达到。",
+      "motivation": "原题询问对同一组满足收缩性和对角约束的矩阵与向量，各稀疏度的最佳二次逼近误差能否同时满足统一的总量上界。",
+      "statement": "对每个 $1\\leq d\\leq m-1$，定义\n$$\\tau_d(K,x)^2=\\min_{\\substack{z\\in\\mathbb R^m\\\\|\\operatorname{supp}(z)|\\leq d}}(x-z)^\\top K(x-z).$$\n这里对至多有 $d$ 个非零坐标的所有实向量取达到的最小值，坐标系数可取任意实数。下列不等式是否对每对满足假设的 $(K,x)$ 都成立？\n$$\\sum_{d=1}^{m-1}\\tau_d(K,x)^2\\leq 1$$\n$m=1$ 时该和为空和。",
+      "title": "半正定收缩的累积稀疏二次逼近误差界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042227-6E03-AccumulatedSparseQuadraticErrorBound",
+  "review_scope": {
+    "boundary_cases": "Dimension one has no terms in the sum. Zero coordinates are permitted, and all weak inequalities retain their equality cases.",
+    "correspondence": {
+      "conclusion": "The least squared error values for sparsity levels from one through the dimension minus one have sum at most one for every admissible pair.",
+      "correspondence": "Real finite coordinate types encode the source spaces, squares encode the Euclidean norms, and the support cardinality, quadratic form, and finite interval sum preserve the source operations.",
+      "definitions": "The optimization set contains residual quadratic values of all real vectors using at most the stated number of nonzero coordinates. A least element records attainment and optimality.",
+      "hypotheses": "The dimension is positive, the real matrix is symmetric positive semidefinite and a Euclidean contraction, and the real unit vector is nonnegative with its coordinate squares bounding the matrix diagonal.",
+      "reviewer": "site-review-5c7qODUWuRjardG-fDXYFLisbtEk44RBq-KvU2TR8Jw",
+      "scope": "The review covers the first-paragraph finite conjecture of Ekene E. The second paragraph poses a separately recorded question about Hilbert-space approximation.",
+      "source_statement": "The first paragraph of revision two of the MathOverflow post asks for the finite accumulated squared sparse approximation error bound."
+    },
+    "dependencies": "The frozen target imports Mathlib. The prior solution is a separate fixed Trureturing declaration whose infimum form is linked by the least-element identity.",
+    "domains": "Natural numbers index positive dimensions and sparsity levels. Matrix entries, vector coordinates, approximation coefficients, and error values are real.",
+    "nonvacuity": "The zero matrix paired with the first unit vector is admissible in each positive dimension, and the zero approximation vector is an allowed candidate at every relevant sparsity level.",
+    "preparer": "site-publication-997943713748ea03dfb4aba5a549810890139c84",
+    "reviewer": "site-review-5c7qODUWuRjardG-fDXYFLisbtEk44RBq-KvU2TR8Jw",
+    "source_sha256": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682",
+    "target_digest": "4518a059ef9ecfe7eec00e6842a4cac70350257fd0447c2ef84b67f41f24fac4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ekene E."
+    ],
+    "locator": "MathOverflow question 509794, revision 2. First paragraph of the question body, from the positive semidefinite contraction hypotheses through the accumulated sparse error bound.",
+    "path": "README.md",
+    "prior_credit": "Ekene E. posed the conjecture. The Trureturing project formalized a counterexample with a single matrix and vector in dimension sixty-four and proved attainment of the minima.",
+    "revision": "997943713748ea03dfb4aba5a549810890139c84",
+    "sha256": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682"
+  },
+  "source_digest": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682",
+  "sources": {
+    "README.md": {
+      "sha256": "74cddebce5ace50cc74cb59dc62a836a570354ed12817dcb09efad72e6518682"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix Finset\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 0 < m → ∀ (K : Matrix (Fin m) (Fin m) ℝ) (x : Fin m → ℝ),\n    K.PosSemidef →\n    (∀ y : Fin m → ℝ, (∑ i, (K *ᵥ y) i ^ 2) ≤ ∑ i, y i ^ 2) →\n    (∀ i, 0 ≤ x i) → (∑ i, x i ^ 2) = 1 →\n    (∀ i, K i i ≤ x i ^ 2) →\n    let errors (d : ℕ) : Set ℝ :=\n      {r | ∃ z : Fin m → ℝ, (univ.filter fun i => z i ≠ 0).card ≤ d ∧\n        r = (x - z) ⬝ᵥ (K *ᵥ (x - z))}\n    ∃ τSq : ℕ → ℝ,\n      (∀ d ∈ Icc 1 (m - 1), IsLeast (errors d) (τSq d)) ∧\n      (∑ d ∈ Icc 1 (m - 1), τSq d) ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "4518a059ef9ecfe7eec00e6842a4cac70350257fd0447c2ef84b67f41f24fac4"
+  },
+  "target_id": "proposition"
+}
